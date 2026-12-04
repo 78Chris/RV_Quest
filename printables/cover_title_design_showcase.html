@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>RV_Quest — Titel-Design Muster & Varianten (Cover Showcase)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400&family=Cinzel:wght@600;700;900&family=Cinzel+Decorative:wght@700&display=swap');
+
+  @page {
+    size: 210mm 297mm; /* Standard A4 Portrait */
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    margin: 0;
+    padding: 20px 0;
+    font-family: 'Cinzel', 'Georgia', serif;
+    background-color: #121417;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .variant-header {
+    text-align: center;
+    max-width: 800px;
+    margin-bottom: 5px;
+  }
+  .variant-header h2 {
+    font-size: 18px;
+    color: #f3d484;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .variant-header p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  /* ======================================================== */
+  /* A4 BOGEN (210 x 297 mm)                                  */
+  /* ======================================================== */
+  .a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    page-break-after: always;
+    background: #fbf8f1;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 210 x 210 mm Quadrat-Buchseite */
+  .cover-page {
+    width: 210mm;
+    height: 210mm;
+    position: relative;
+    overflow: hidden;
+    background-color: #1a1614;
+  }
+
+  /* Vollflächiges Cover-Artwork */
+  .cover-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.96) contrast(1.08);
+  }
+
+  /* Schnittkanten-Zone unten */
+  .cut-off-zone {
+    position: absolute;
+    top: 210mm;
+    left: 0;
+    width: 210mm;
+    height: 87mm;
+    border-top: 2px dashed #8b7355;
+    background: #f0e6d2;
+    padding: 6mm 14mm;
+    font-size: 8.5pt;
+    color: #3d3124;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  .cut-line-label {
+    position: absolute;
+    top: -11px;
+    right: 14mm;
+    background: #f0e6d2;
+    padding: 0 8px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: #8c2d19;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ======================================================== */
+  /* VARIANTE 1: DAS GRAVIERTE PERGAMENT- & HOLZ-BANNER       */
+  /* ======================================================== */
+  .banner-overlay-container {
+    position: absolute;
+    top: 14mm;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 175mm;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .banner-plaque {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(28, 22, 18, 0.94) 0%, rgba(18, 14, 11, 0.96) 100%);
+    border: 2px solid #c5a059;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.85), inset 0 0 16px rgba(0,0,0,0.7), 0 0 12px rgba(197, 160, 89, 0.25);
+    padding: 4.5mm 6mm;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Dekorative Ecken */
+  .banner-plaque::before, .banner-plaque::after {
+    content: '◆';
+    position: absolute;
+    font-size: 10px;
+    color: #c5a059;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .banner-plaque::before { left: 8px; }
+  .banner-plaque::after { right: 8px; }
+
+  .banner-roof {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #c5a059;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1.5mm;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  }
+
+  .banner-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14pt;
+    font-weight: 900;
+    color: #fbf5e8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9), 0 0 10px rgba(243, 212, 132, 0.3);
+  }
+
+  .banner-subtitle {
+    font-family: 'Alegreya', 'Georgia', serif;
+    font-size: 9.5pt;
+    font-style: italic;
+    color: #d1c0a5;
+    margin-top: 1.5mm;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+
+  /* ======================================================== */
+  /* VARIANTE 2: FREISTEHENDER GOLD-SCHNITT (CINEMATIC POSTER)*/
+  /* ======================================================== */
+  .cinematic-overlay-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-top: 14mm;
+    padding-bottom: 25mm;
+    z-index: 10;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(8, 6, 5, 0.85) 0%, rgba(8, 6, 5, 0.45) 60%, rgba(8, 6, 5, 0) 100%);
+  }
+
+  .cinematic-roof {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 8.5pt;
+    color: #f3d484;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.9), 0 0 12px rgba(243, 212, 132, 0.4);
+    margin-bottom: 2mm;
+  }
+
+  .cinematic-title {
+    font-family: 'Cinzel', serif;
+    font-size: 17.5pt;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 15mm;
+    line-height: 1.2;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.95), 0 0 20px rgba(0,0,0,0.9);
+  }
+
+  .cinematic-subtitle {
+    font-family: 'Alegreya', serif;
+    font-size: 10.5pt;
+    font-style: italic;
+    color: #f1dfc5;
+    margin-top: 2.5mm;
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+  }
+
+  /* ======================================================== */
+  /* VARIANTE 3: GOTISCHER WAPPEN-SCHILD (IMPERIAL CREST)     */
+  /* ======================================================== */
+  .crest-overlay-container {
+    position: absolute;
+    top: 12mm;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 145mm;
+    z-index: 10;
+    text-align: center;
+  }
+
+  .crest-box {
+    background: radial-gradient(circle at 50% 30%, #261d17 0%, #120e0b 100%);
+    border: 3px double #d4af37;
+    border-radius: 4px 4px 30px 30px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.9), 0 0 16px rgba(212, 175, 55, 0.3);
+    padding: 5mm 8mm 7mm 8mm;
+    position: relative;
+  }
+
+  .crest-box::after {
+    content: '⚔';
+    position: absolute;
+    bottom: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #120e0b;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #d4af37;
+  }
+
+  .crest-roof {
+    font-family: 'Cinzel', serif;
+    font-size: 7.5pt;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #d4af37;
+    text-transform: uppercase;
+    margin-bottom: 1.5mm;
+  }
+
+  .crest-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13.5pt;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+  }
+
+  .crest-subtitle {
+    font-family: 'Alegreya', serif;
+    font-size: 9pt;
+    font-style: italic;
+    color: #c9b49a;
+    margin-top: 1.5mm;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================== -->
+<!-- BOGEN 1: VARIANTE 1 (GRAVIERTES PERGAMENT-BANNER)        -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>Option 1: Das gravierte Pergament- & Holz-Banner (Empfehlung)</h2>
+  <p>Höchste Lesbarkeit, edle Kontur mit dezentem Goldschein, 100 % bildunabhängig.</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <!-- Midjourney Title Image: Szenario 01 (Die verfluchte Krypta) -->
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_cover_scene_ominous_entrance_to_an_ancient_stone_06435da4-c59e-4c14-acfe-e17d68bad290_0.png');"></div>
+
+    <!-- Dynamic Title Banner Overlay -->
+    <div class="banner-overlay-container">
+      <div class="banner-plaque">
+        <div class="banner-roof">RV_Quest • Szenario 01</div>
+        <h1 class="banner-title">Die verfluchte Krypta von Dun-Karr</h1>
+        <div class="banner-subtitle">Einführungs-Abenteuer in den frostigen Grabhügeln des Nordens</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Titel-Design Variante 1 (Graviertes Banner):</strong><br>
+    Die Plakette sitzt zentriert im oberen Freiraum des Bildes. Schriftgrößen und Ränder passen sich vollautomatisch der Textlänge an.
+  </div>
+</div>
+
+
+<!-- ======================================================== -->
+<!-- BOGEN 2: VARIANTE 2 (CINEMATIC GOLD-SCHNITT)             -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>Option 2: Freistehender Gold-Schnitt (Cinematic Poster-Look)</h2>
+  <p>Maximale Bildsichtbarkeit, Buchstaben direkt im Himmel mit weichem Dämmerungsverlauf.</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <!-- Midjourney Title Image: Haupt-Kampagnen-Cover -->
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_panoramic_cover_scene_viewed_from_a_high_rocky_c_0462d2aa-0f7e-45bd-bc16-e07adac81786_2.png');"></div>
+
+    <!-- Dynamic Cinematic Overlay -->
+    <div class="cinematic-overlay-container">
+      <div class="cinematic-roof">RV_Quest • Kampagnen-Ausgabe</div>
+      <h1 class="cinematic-title">Chroniken des Nördlichen Ödlands</h1>
+      <div class="cinematic-subtitle">Das vollständige Abenteuerbuch der Kampagne • 5 Szenarien</div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Titel-Design Variante 2 (Cinematic Gold):</strong><br>
+    Verwendet eine dezente, rauchige Abdunklung nach oben hin, um goldene und weiße Buchstaben filigran vor dem Wolkenhimmel freizustellen.
+  </div>
+</div>
+
+
+<!-- ======================================================== -->
+<!-- BOGEN 3: VARIANTE 3 (GOTISCHER WAPPEN-SCHILD)            -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>Option 3: Gotischer Wappen- & Siegel-Schild</h2>
+  <p>Klassischer Tabletop-Box-Look mit geschwungenem Wappenabschluss und Schwert-Siegel.</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <!-- Midjourney Title Image: Szenario 01 -->
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_cover_scene_ominous_entrance_to_an_ancient_stone_06435da4-c59e-4c14-acfe-e17d68bad290_0.png');"></div>
+
+    <!-- Dynamic Crest Overlay -->
+    <div class="crest-overlay-container">
+      <div class="crest-box">
+        <div class="crest-roof">RV_Quest • Abenteuerbuch</div>
+        <h1 class="crest-title">Die verfluchte Krypta</h1>
+        <div class="crest-subtitle">Szenario 01: Die Grabhügel von Dun-Karr</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Titel-Design Variante 3 (Gotischer Schild):</strong><br>
+    Kompakterer Zierschild mit Doppellinie in Altgold und Schwert-Siegel unten – wirkt wie eine klassische Fantasy-Erweiterungsbox.
+  </div>
+</div>
+
+</body>
+</html>

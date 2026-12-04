@@ -45,7 +45,8 @@ In Szenario-Beschreibungen werden Türen und Durchgänge **niemals starr vorgege
 
 Sobald eine Tür geöffnet oder eine Wegbarriere überwunden wird:
 1. **Modulare Kachel anlegen:** Die Kachel laut Szenario-Lageplan an die offene Tür legen.
-2. **Feste Möbel & Missions-Objekte aufstellen:** Hebel, Altäre, Kisten laut Kachelkoordinaten (z. B. `C4`, `A1`) platzieren.
+2. **Feste Möbel & Missions-Objekte aufstellen:** Hebel, Altäre, Kisten laut Kachelkoordinaten (z. B. `C4`, `A1`) platzieren.  
+   *(Hinweis: Alle mechanischen Schalter, Fallgitter-Winden und Schleusenräder werden einheitlich durch das **Bodenhebel-Token** dargestellt).*
 3. **Begegnungskarte ziehen:**
    - In Kammer 1, 2 und 3 wird **1 Karte vom 16-Karten Begegnungsdeck** (`components/encounter_cards.md`) gezogen.
    - Monster aufstellen:

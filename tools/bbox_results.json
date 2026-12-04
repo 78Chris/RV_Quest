@@ -1,0 +1,130 @@
+{
+  "hero_berserker.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "hero_dancer.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "hero_mage.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "hero_rogue.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_blood_golem.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_bone_marksman.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_carrion_ghoul.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_crypt_guardian.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_giant_spider.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_goblin_archer.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_goblin_scout.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_lich_king.png": {
+    "width": 672,
+    "height": 1792,
+    "minX": 0,
+    "maxX": 671,
+    "minY": 0,
+    "maxY": 1791
+  },
+  "monster_skeleton_warrior.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_void_cultist.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_wasteland_worg.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  },
+  "monster_wight_champion.png": {
+    "width": 928,
+    "height": 1232,
+    "minX": 0,
+    "maxX": 927,
+    "minY": 0,
+    "maxY": 1231
+  }
+}

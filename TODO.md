@@ -3,7 +3,12 @@
 
 ---
 
-## 🔴 Priorität 1: Unmittelbare nächste Schritte (Kernsysteme & Buch)
+## 🔴 Priorität 1: Unmittelbare nächste Schritte (Kernsysteme & Regelheft)
+
+- [ ] **Deutsches Regelheft (Layout & Artwork)**
+  - [ ] **Layout-Entscheidung:** Format festlegen (z. B. A4 Broschüre vs. A5 Booklet passend zur Schachtel / Wire-O) & typografischen Aufbau definieren.
+  - [ ] **Artwork-Generierung:** Benötigte Illustrationen für das Regelheft planen und mit Midjourney generieren (z. B. Cover-Illustration, Kampfszenen, Requisiten-Vignetten, Holzschnitt-Ornamente).
+  - [ ] **Druckfertiges HTML:** Regelheft als druckfertiges Duplex-HTML mit Schnellstart-Regeln, Kampfablauf, Zustandsübersicht und Schattenbazar-System erstellen.
 
 - [ ] **Klärungs- und Design-Punkte (Regeln & Battlemap-Kacheln)**
   - [ ] **Elite-Ausrüstung / Beute-Stufen definieren:** Klären, ob ein eigenes "Elite-Ausrüstungsdeck" (oder Rarity-Stufen wie Selten/Episch) existieren soll oder ob wertvolle Truhen/Sarkophage über "Zieh 2, wähle 1" bzw. garantierte Gold-Boni abgebildet werden.
@@ -90,7 +95,21 @@
 
 ---
 
-## 🪵 Priorität 5: Werkstatt & Laserschneider (Phase 8)
+## 🪵 Priorität 5: Werkstatt, Holz-Token & Laserschneider (Phase 8)
+
+- [ ] **Holz-Token & Spielmarker-Set (Design & Schnittmuster)**
+  - [ ] **Lebenspunkte-Marker (LP):** Z. B. Herz- oder Tropfen-Token (15–20 mm) bzw. Zähler/Leiste für Helden und Bosse.
+  - [ ] **Zustands-Token (Status Effects):**
+    - ☠️ **Gift (Poison):** Tropfen-/Totenkopf-Form
+    - 🔥 **Brennend (Burning):** Flammen-Form
+    - ⚡ **Betäubt / Liegend (Stunned / Prone):** Blitz- oder Stern-Form
+    - 🩸 **Blutung (Bleeding):** Blutstropfen
+  - [ ] **Türen & Tür-Token (Doors & Standees):**
+    - Standee-Türen (passend für 30 mm Raster/Wand-Slots im Game Book)
+    - Wende-Token: Geschlossen (Holz/Eisen) vs. Geöffnet / Eingetreten / Magisch versiegelt
+  - [ ] **Initiative-System (Token & Initiative-Leiste / Tracker):**
+    - Initiative-Token für die 4 Helden (individuelle Helden-Symbole/Porträts) + Monster-Gruppen (1–4 / Schergen, Elites, Bosse)
+    - **Initiative-Leiste / Track:** Schiene oder Karten-Track, in den die Token nach dem Initiative-Wurf in Zugreihenfolge eingereiht / verschoben werden.
 
 - [ ] **Standees & Sockel lasern**
   - [ ] 4 Helden-Standees (3 mm Birkensperrholz, 30 × 40 mm)

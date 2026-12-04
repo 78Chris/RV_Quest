@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Initiative Token Crop Calibration</title>
+  <style>
+    body { background: #1c1917; color: #ede5d8; font-family: sans-serif; padding: 20px; }
+    h1 { color: #f1d08a; font-family: serif; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+    .card { background: #292524; border: 1px solid #44403c; border-radius: 8px; padding: 15px; text-align: center; }
+    .card h3 { font-size: 13px; margin: 0 0 10px 0; color: #e7e5e4; word-break: break-all; }
+    .canvas-wrap { display: flex; justify-content: center; }
+    svg { filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); background: #000; border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <h1>RV_Quest — 30 mm Initiative Token Framing Test</h1>
+  <div class="grid">
+    
+  <div class="card" id="card-hero_berserker">
+    <h3>hero_berserker</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-hero_berserker">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-hero_berserker)">
+          <image id="img-hero_berserker" href="images_copy/hero_berserker.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-hero_dancer">
+    <h3>hero_dancer</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-hero_dancer">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-hero_dancer)">
+          <image id="img-hero_dancer" href="images_copy/hero_dancer.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-hero_mage">
+    <h3>hero_mage</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-hero_mage">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-hero_mage)">
+          <image id="img-hero_mage" href="images_copy/hero_mage.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-hero_rogue">
+    <h3>hero_rogue</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-hero_rogue">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-hero_rogue)">
+          <image id="img-hero_rogue" href="images_copy/hero_rogue.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_blood_golem">
+    <h3>monster_blood_golem</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_blood_golem">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_blood_golem)">
+          <image id="img-monster_blood_golem" href="images_copy/monster_blood_golem.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_bone_marksman">
+    <h3>monster_bone_marksman</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_bone_marksman">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_bone_marksman)">
+          <image id="img-monster_bone_marksman" href="images_copy/monster_bone_marksman.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_carrion_ghoul">
+    <h3>monster_carrion_ghoul</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_carrion_ghoul">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_carrion_ghoul)">
+          <image id="img-monster_carrion_ghoul" href="images_copy/monster_carrion_ghoul.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_crypt_guardian">
+    <h3>monster_crypt_guardian</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_crypt_guardian">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_crypt_guardian)">
+          <image id="img-monster_crypt_guardian" href="images_copy/monster_crypt_guardian.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_giant_spider">
+    <h3>monster_giant_spider</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_giant_spider">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_giant_spider)">
+          <image id="img-monster_giant_spider" href="images_copy/monster_giant_spider.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_goblin_archer">
+    <h3>monster_goblin_archer</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_goblin_archer">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_goblin_archer)">
+          <image id="img-monster_goblin_archer" href="images_copy/monster_goblin_archer.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_goblin_scout">
+    <h3>monster_goblin_scout</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_goblin_scout">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_goblin_scout)">
+          <image id="img-monster_goblin_scout" href="images_copy/monster_goblin_scout.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_lich_king">
+    <h3>monster_lich_king</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_lich_king">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_lich_king)">
+          <image id="img-monster_lich_king" href="images_copy/monster_lich_king.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_skeleton_warrior">
+    <h3>monster_skeleton_warrior</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_skeleton_warrior">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_skeleton_warrior)">
+          <image id="img-monster_skeleton_warrior" href="images_copy/monster_skeleton_warrior.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_void_cultist">
+    <h3>monster_void_cultist</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_void_cultist">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_void_cultist)">
+          <image id="img-monster_void_cultist" href="images_copy/monster_void_cultist.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_wasteland_worg">
+    <h3>monster_wasteland_worg</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_wasteland_worg">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_wasteland_worg)">
+          <image id="img-monster_wasteland_worg" href="images_copy/monster_wasteland_worg.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="card" id="card-monster_wight_champion">
+    <h3>monster_wight_champion</h3>
+    <div class="canvas-wrap">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="clip-monster_wight_champion">
+            <circle cx="50" cy="50" r="43" />
+          </clipPath>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#ff0000" stroke-width="0.8" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#0000ff" stroke-width="0.6" stroke-dasharray="6,3" />
+        <g clip-path="url(#clip-monster_wight_champion)">
+          <image id="img-monster_wight_champion" href="images_copy/monster_wight_champion.png" x="-25" y="-10" width="150" height="200" preserveAspectRatio="xMidYMin slice" />
+        </g>
+        <g transform="translate(50, 77)">
+          <circle cx="0" cy="0" r="14.5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#0000ff" stroke-width="0.5" />
+          <text x="0" y="-5" font-family="'Cinzel', serif" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#555555">INI</text>
+          <text x="0" y="7" font-family="'Cinzel', serif" font-size="12" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  </div>
+</body>
+</html>

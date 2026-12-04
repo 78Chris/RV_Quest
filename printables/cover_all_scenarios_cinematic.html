@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>RV_Quest — Alle Cover & Titel (Cinematic Option 2 Showcase)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400&family=Cinzel:wght@700;900&family=Cinzel+Decorative:wght@700&display=swap');
+
+  @page {
+    size: 210mm 297mm; /* Standard A4 Portrait */
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    margin: 0;
+    padding: 20px 0;
+    font-family: 'Cinzel', 'Georgia', serif;
+    background-color: #101215;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .variant-header {
+    text-align: center;
+    max-width: 800px;
+    margin-bottom: 4px;
+  }
+  .variant-header h2 {
+    font-size: 19px;
+    color: #f3d484;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .variant-header p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  /* A4 BOGEN (210 x 297 mm) */
+  .a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    page-break-after: always;
+    background: #fbf8f1;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 210 x 210 mm Quadrat-Buchseite */
+  .cover-page {
+    width: 210mm;
+    height: 210mm;
+    position: relative;
+    overflow: hidden;
+    background-color: #1a1614;
+  }
+
+  /* Vollflächiges Cover-Artwork */
+  .cover-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.96) contrast(1.08);
+  }
+
+  /* Schnittkanten-Zone unten */
+  .cut-off-zone {
+    position: absolute;
+    top: 210mm;
+    left: 0;
+    width: 210mm;
+    height: 87mm;
+    border-top: 2px dashed #8b7355;
+    background: #f0e6d2;
+    padding: 6mm 14mm;
+    font-size: 8.5pt;
+    color: #3d3124;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  .cut-line-label {
+    position: absolute;
+    top: -11px;
+    right: 14mm;
+    background: #f0e6d2;
+    padding: 0 8px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: #8c2d19;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ======================================================== */
+  /* FREISTEHENDER GOLD-SCHNITT (OPTION 2 PUR - OHNE RV_QUEST)*/
+  /* ======================================================== */
+  .cinematic-overlay-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-top: 14mm;
+    padding-bottom: 26mm;
+    z-index: 10;
+    text-align: center;
+    /* Weicher rauchiger Dämmerungsverlauf zur perfekten Freistellung */
+    background: linear-gradient(180deg, rgba(8, 6, 5, 0.88) 0%, rgba(8, 6, 5, 0.5) 55%, rgba(8, 6, 5, 0) 100%);
+  }
+
+  .cinematic-roof {
+    font-family: 'Cinzel', serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #d4af37;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.9), 0 0 10px rgba(212, 175, 55, 0.35);
+    margin-bottom: 2mm;
+  }
+
+  .cinematic-title {
+    font-family: 'Cinzel', serif;
+    font-size: 16pt;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 14mm;
+    line-height: 1.22;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.95), 0 0 20px rgba(0,0,0,0.9);
+  }
+
+  .cinematic-subtitle {
+    font-family: 'Alegreya', 'Georgia', serif;
+    font-size: 10pt;
+    font-style: italic;
+    color: #f1dfc5;
+    margin-top: 2.5mm;
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================== -->
+<!-- COVER 0: GESAMT-KAMPAGNENBUCH                            -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>0. Das Haupt-Kampagnenbuch</h2>
+  <p>Front-Cover des gesamten Werks (Panorama über das gesamte Reich)</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_panoramic_cover_scene_viewed_from_a_high_rocky_c_0462d2aa-0f7e-45bd-bc16-e07adac81786_2.png');"></div>
+
+    <div class="cinematic-overlay-container">
+      <div class="cinematic-roof">Kampagnen-Abenteuerbuch</div>
+      <h1 class="cinematic-title">Chroniken des Nördlichen Ödlands</h1>
+      <div class="cinematic-subtitle">Die vollständige Kampagne in fünf Szenarien</div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Front-Cover des Hauptbuchs:</strong><br>
+    Freistehende Typografie im Cinematic Gold-Look, exakt auf die Wolken- und Himmelszone des Panoramas abgestimmt.
+  </div>
+</div>
+
+
+<!-- ======================================================== -->
+<!-- COVER 1: SZENARIO 01                                     -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>1. Szenario 01 — Die Krypta</h2>
+  <p>Kapitelstart Szenario 01 (Eingang in die Grabhügel)</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_cover_scene_ominous_entrance_to_an_ancient_stone_06435da4-c59e-4c14-acfe-e17d68bad290_0.png');"></div>
+
+    <div class="cinematic-overlay-container">
+      <div class="cinematic-roof">Szenario 01</div>
+      <h1 class="cinematic-title">Die verfluchte Krypta von Dun-Karr</h1>
+      <div class="cinematic-subtitle">Das Geheimnis der Grabhügel im frostigen Ödland</div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Titelblatt Szenario 01:</strong><br>
+    Liegt als Einstiegs-Doppelseite vor Raum 1 der Kampagne.
+  </div>
+</div>
+
+
+<!-- ======================================================== -->
+<!-- COVER 2: SZENARIO 02                                     -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>2. Szenario 02 — Das Nebelmoor</h2>
+  <p>Kapitelstart Szenario 02 (Dämmerung über dem Moor)</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_cover_art_misty_swamp_moor_at_twilight_thick_gre_8f678217-c271-4a28-a891-bef3b4a99af1_1.png');"></div>
+
+    <div class="cinematic-overlay-container">
+      <div class="cinematic-roof">Szenario 02</div>
+      <h1 class="cinematic-title">Hinterhalt im Nebelmoor</h1>
+      <div class="cinematic-subtitle">Flucht durch das modrige Grenzland von Valdor</div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Titelblatt Szenario 02:</strong><br>
+    Kapiteltrennseite vor der Moor-Wildnis und den Bestien des Morasts.
+  </div>
+</div>
+
+
+<!-- ======================================================== -->
+<!-- COVER 3: SZENARIO 03                                     -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>3. Szenario 03 — Die Zisterne</h2>
+  <p>Kapitelstart Szenario 03 (Unterirdische Aquädukte der Kaiserstadt)</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_cover_art_colossal_sunken_stone_cistern_cavern_b_a3d20686-1c58-4f16-afc4-a8f1f7790094_1.png');"></div>
+
+    <div class="cinematic-overlay-container">
+      <div class="cinematic-roof">Szenario 03</div>
+      <h1 class="cinematic-title">Die versunkene Zisterne von Valdor</h1>
+      <div class="cinematic-subtitle">Der Schattenkult in den Gewölben der Kaiserstadt</div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Titelblatt Szenario 03:</strong><br>
+    Kapiteltrennseite vor den giftigen Kanälen und Schleusentoren.
+  </div>
+</div>
+
+
+<!-- ======================================================== -->
+<!-- COVER 4: SZENARIO 04                                     -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>4. Szenario 04 — Die Felsen-Zitadelle</h2>
+  <p>Kapitelstart Szenario 04 (Die belagerte Gebirgsfestung)</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_cover_scene_ancient_mountain_pass_fortress_citad_3a990688-42b7-43fa-b203-27f1cb1fe7d1_1.png');"></div>
+
+    <div class="cinematic-overlay-container">
+      <div class="cinematic-roof">Szenario 04</div>
+      <h1 class="cinematic-title">Die belagerte Felsen-Zitadelle</h1>
+      <div class="cinematic-subtitle">Schlacht am Gebirgspass von Mor-Goth</div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Titelblatt Szenario 04:</strong><br>
+    Kapiteltrennseite vor dem Ansturm der Katapulte und dem Todesritter.
+  </div>
+</div>
+
+
+<!-- ======================================================== -->
+<!-- COVER 5: SZENARIO 05                                     -->
+<!-- ======================================================== -->
+<div class="variant-header">
+  <h2>5. Szenario 05 — Das Finale</h2>
+  <p>Kapitelstart Szenario 05 (Die gefrorene Nekropole des Lich-Königs)</p>
+</div>
+
+<div class="a4-sheet">
+  <div class="cover-page">
+    <div class="cover-bg" style="background-image: url('art_assets/MasterArtwork/Title images/Dark_fantasy_cover_frozen_necropolis_citadel_in_a_glacial_was_74f61499-c6bc-4d57-a4d3-7dfacbc78418_1.png');"></div>
+
+    <div class="cinematic-overlay-container">
+      <div class="cinematic-roof">Szenario 05 • Das Finale</div>
+      <h1 class="cinematic-title">Das Totenreich des Lich-Königs</h1>
+      <div class="cinematic-subtitle">Der Entscheidungskampf auf dem ewigen Eis von Mor-Malakor</div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Titelblatt Szenario 05:</strong><br>
+    Das epische Finale der Kampagne vor dem Frostthron.
+  </div>
+</div>
+
+</body>
+</html>

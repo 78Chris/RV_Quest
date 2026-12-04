@@ -1,0 +1,98 @@
+{
+  "hero_berserker.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 457
+  },
+  "hero_dancer.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 465
+  },
+  "hero_mage.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 467
+  },
+  "hero_rogue.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 452
+  },
+  "monster_blood_golem.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 464
+  },
+  "monster_bone_marksman.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 457
+  },
+  "monster_carrion_ghoul.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 464
+  },
+  "monster_crypt_guardian.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 464
+  },
+  "monster_giant_spider.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 462
+  },
+  "monster_goblin_archer.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 459
+  },
+  "monster_goblin_scout.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 461
+  },
+  "monster_lich_king.png": {
+    "width": 672,
+    "height": 1792,
+    "headY": 10,
+    "centerX": 334
+  },
+  "monster_skeleton_warrior.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 458
+  },
+  "monster_void_cultist.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 461
+  },
+  "monster_wasteland_worg.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 460
+  },
+  "monster_wight_champion.png": {
+    "width": 928,
+    "height": 1232,
+    "headY": 10,
+    "centerX": 455
+  }
+}

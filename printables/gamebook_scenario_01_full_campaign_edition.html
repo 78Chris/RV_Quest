@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>RV_Quest — Game Book: Szenario 01 (Vollständige Kampagnen-Ausgabe)</title>
+<style>
+  @page {
+    size: 210mm 297mm; /* Standard A4 Portrait */
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cinzel', 'Georgia', 'Times New Roman', serif;
+    background-color: #1a1a1a;
+    color: #1a1612;
+  }
+
+  /* ======================================================== */
+  /* A4 SHEET (210 x 297 mm)                                  */
+  /* ======================================================== */
+  .a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    page-break-after: always;
+    background: #fbf8f1; /* Pergament */
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 30px auto;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+  }
+
+  @media print {
+    body { background: none; }
+    .a4-sheet {
+      margin: 0;
+      box-shadow: none;
+    }
+  }
+
+  /* 210 x 210 mm Quadratische Buchseite */
+  .square-page {
+    width: 210mm;
+    height: 210mm;
+    position: relative;
+    padding: 12mm 15mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .square-page.map-page {
+    padding: 15mm;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Untere Schneidekante bei 210 mm */
+  .cut-off-zone {
+    position: absolute;
+    top: 210mm;
+    left: 0;
+    width: 210mm;
+    height: 87mm;
+    border-top: 2px dashed #8b7355;
+    background: #f0e6d2;
+    padding: 6mm 14mm;
+    font-size: 8.5pt;
+    color: #3d3124;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  .cut-line-label {
+    position: absolute;
+    top: -11px;
+    right: 14mm;
+    background: #f0e6d2;
+    padding: 0 8px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: #8c2d19;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ======================================================== */
+  /* MAP-CONTAINER (EXAKT AUF DAS SPIELFELD ZUGESCHNITTEN)    */
+  /* ======================================================== */
+  
+  /* 4x4 Felder à 30 mm = 120 x 120 mm */
+  .map-container-4x4 {
+    width: 120mm;
+    height: 120mm;
+    position: relative;
+    border: 3px solid #2d241c;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    background-color: #2b2723;
+    overflow: hidden;
+  }
+
+  /* 6x4 Felder à 30 mm = 180 x 120 mm */
+  .map-container-6x4 {
+    width: 180mm;
+    height: 120mm;
+    position: relative;
+    border: 3px solid #2d241c;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    background-color: #2b2723;
+    overflow: hidden;
+  }
+
+  /* 6x6 Felder à 30 mm = 180 x 180 mm */
+  .map-container-6x6 {
+    width: 180mm;
+    height: 180mm;
+    position: relative;
+    border: 3px solid #2d241c;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    background-color: #2b2723;
+    overflow: hidden;
+  }
+
+  .map-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-tile-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.95) contrast(1.1);
+  }
+
+  .props-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  .prop-artwork {
+    position: absolute;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.85));
+  }
+
+  .prop-artwork img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .tactical-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  /* ======================================================== */
+  /* TYPOGRAFIE & SZENARIO-BESCHREIBUNGEN                     */
+  /* ======================================================== */
+  .page-header-badge {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #8c2d19;
+    font-weight: bold;
+    margin-bottom: 2mm;
+  }
+  h1 {
+    margin: 0 0 2mm 0;
+    font-size: 15.5pt;
+    line-height: 1.2;
+    color: #241a10;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #8c2d19;
+    padding-bottom: 1.5mm;
+  }
+  .story-flavor {
+    font-style: italic;
+    font-size: 8.8pt;
+    line-height: 1.35;
+    color: #4a3828;
+    background: rgba(140, 45, 25, 0.05);
+    border-left: 3px solid #8c2d19;
+    padding: 2.2mm 3.2mm;
+    margin-bottom: 3mm;
+  }
+  h2 {
+    font-size: 10pt;
+    margin: 0 0 1.2mm 0;
+    color: #5c1d11;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #d4c5b2;
+    padding-bottom: 0.6mm;
+  }
+  .scenario-section {
+    margin-bottom: 3.8mm;
+  }
+  p, ul {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.42;
+    color: #2b221a;
+    margin: 0 0 1.8mm 0;
+  }
+  ul {
+    padding-left: 5mm;
+    margin-bottom: 1.8mm;
+  }
+  li {
+    margin-bottom: 1.1mm;
+  }
+  code {
+    background: #eadecc;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 8.5pt;
+    color: #5c1d11;
+  }
+
+  .stat-block {
+    background: #f4ecdc;
+    border: 1px solid #c9b79c;
+    border-radius: 4px;
+    padding: 2mm 3mm;
+    margin-bottom: 2mm;
+  }
+  .stat-title {
+    font-weight: bold;
+    font-size: 9.5pt;
+    color: #8c2d19;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1mm;
+  }
+  .stat-badges {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 8pt;
+    color: #2b221a;
+    font-weight: 600;
+    margin-bottom: 1mm;
+  }
+
+  .legend-box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2mm;
+    background: #ede3d1;
+    border: 1px solid #c9b79c;
+    border-radius: 4px;
+    padding: 2mm 2.5mm;
+    margin-top: auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 7.5pt;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 1.8mm;
+  }
+  .legend-color {
+    width: 13px;
+    height: 13px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .impassable-legend {
+    background: rgba(220, 38, 38, 0.35);
+    border: 2px solid #dc2626;
+  }
+  .amber-legend {
+    background: rgba(217, 119, 6, 0.35);
+    border: 2px solid #d97706;
+  }
+  .water-legend {
+    background: rgba(37, 99, 235, 0.35);
+    border: 2px solid #2563eb;
+  }
+  .wall-legend {
+    background: #3a322d;
+    border: 2px solid #1a1614;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================================= -->
+<!-- BOGEN 1 (VORDERSEITE): TEXT RAUM 1                                      -->
+<!-- ======================================================================= -->
+<div class="a4-sheet">
+  <div class="square-page">
+    <div>
+      <div class="page-header-badge">Szenario 01 • Die verfluchte Krypta von Dun-Karr</div>
+      <h1>Raum 1 — Die verfallene Eingangshalle</h1>
+
+      <div class="story-flavor">
+        „Feuchter Staub und modriger Stein umfangen euch, als ihr die steile Steintreppe in die Grabhügel von Dun-Karr hinabsteigt. 
+        Eure Fackeln werfen unruhige Schatten an die zerfurchten Wände. Keine Monster lauern hier — noch nicht. Doch vor euch ragt das schwere 
+        Eichentor zur eigentlichen Krypta empor...“
+      </div>
+
+      <div class="scenario-section">
+        <h2>1. Zweck & Startaufstellung</h2>
+        <p>
+          Dies ist der <strong>Einführungs- und Ausrüstungsraum</strong>. Die 4 Helden beginnen auf der Südlinie:
+        </p>
+        <ul>
+          <li><code>A1</code>: Nordland-Berserker | <code>B1</code>: Elfische Kriegstänzerin</li>
+          <li><code>C1</code>: Goblin-Halsabschneider | <code>D1</code>: Kaiserliche Magiegelehrte</li>
+          <li><strong>Tutorial-Zug:</strong> Jeder Held darf seine Grundbewegung (3–4 Felder) und Aktionen testen.</li>
+        </ul>
+      </div>
+
+      <div class="scenario-section">
+        <h2>2. Taktisches Gelände & Raumbegrenzung</h2>
+        <ul>
+          <li><strong style="color:#dc2626;">Rote Umrandung (Unpassierbar):</strong> Die massiven Mauern und der Torsturz können nicht betreten werden.</li>
+          <li><strong style="color:#d97706;">Gelbe Umrandung (Schwieriges Gelände / Geröll auf D3):</strong> Trümmer und Schutt kosten <strong>2 Bewegungspunkte (2 BP)</strong> zum Betreten.</li>
+          <li><strong style="color:#2563eb;">Blaue Umrandung (Wasser / Sickerbecken auf A3):</strong> Das seichte Becken kostet <strong>2 Bewegungspunkte (2 BP)</strong> beim Durchwaten.</li>
+          <li><strong>Flammende Kohlebecken (A3 & D3):</strong> Spenden Fackellicht und markieren die Nischen.</li>
+        </ul>
+      </div>
+
+      <div class="scenario-section">
+        <h2>3. Tor T1 zu Raum 2 (Feld B4 / C4)</h2>
+        <p>
+          Das schwere Eichentor wird durch einen physischen Tür-Standee markiert. Zum Öffnen muss ein Held auf einem Nachbarfeld eine Aktion aufwenden:
+        </p>
+        <ul>
+          <li>🪓 <strong>Aufbrechen:</strong> Kraft-Probe <code>KRA (SG 5)</code>. Bei Erfolg springt der Riegel auf.</li>
+          <li>🗝️ <strong>Dietrich:</strong> List-Probe <code>LIS (SG 5)</code>. Bei Erfolg wird das Schloss lautlos geknackt.</li>
+          <li><strong>Sobald das Tor geöffnet wird:</strong> Blättere auf die nächste Doppelseite und decke <strong>Raum 2</strong> sowie die erste Begegnungskarte auf!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-box">
+      <div class="legend-item"><div class="legend-color impassable-legend"></div><span><strong>Rot:</strong> Wand/Block</span></div>
+      <div class="legend-item"><div class="legend-color amber-legend"></div><span><strong>Gelb:</strong> Schutt (2 BP)</span></div>
+      <div class="legend-item"><div class="legend-color water-legend"></div><span><strong>Blau:</strong> Wasser (2 BP)</span></div>
+      <div class="legend-item"><div class="legend-color wall-legend"></div><span><strong>Dunkel:</strong> Mauer</span></div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Duplex-Druckanweisung (Bogen 1, Vorderseite):</strong><br>
+    Drucke diese Vorlage im Modus <em>„Beidseitiger Druck“ (An langer Kante spiegeln)</em>. Auf der Rückseite dieses Blattes liegt <strong>Kampfplan Raum 1</strong>. Nach dem Schnitt bei 210 mm fügt sich das Buch nahtlos in die Wire-O-Spiralbindung.
+  </div>
+</div>
+
+
+<!-- ======================================================================= -->
+<!-- BOGEN 1 (RÜCKSEITE): KAMPFPLAN RAUM 1 (4x4 = 120 x 120 mm)              -->
+<!-- ======================================================================= -->
+<div class="a4-sheet">
+  <div class="square-page map-page">
+    <div class="map-container-4x4">
+      <div class="map-viewport">
+        <div class="map-tile-bg" style="background-image: url('art_assets/MasterArtwork/Map tiles/Top-down_2D_orthographic_tabletop_RPG_battlemap_of_an_ancient_bfb9284e-c586-4112-ac31-a05ff43aad86_2.png');"></div>
+
+        <div class="props-layer">
+          <div class="prop-artwork" style="left: 12.5%; top: 37.5%; width: 22%; height: 22%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_prop_of_a_ornate__7e9b14d8-ebec-4d9a-b976-989efe9dd65c_3.png" alt="Feuerbecken">
+          </div>
+          <div class="prop-artwork" style="left: 87.5%; top: 37.5%; width: 23%; height: 23%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_hazard_terrain_pr_dc850159-4a65-4173-9010-12cdc634c3d3_2.png" alt="Schuttaufhäufung">
+          </div>
+          <div class="prop-artwork" style="left: 12.5%; top: 62.5%; width: 21%; height: 19%; transform: translate(-50%, -50%); z-index: 7;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_prop_of_a_scatter_7bba398b-699e-4a23-b6af-677136ce1200_3.png" alt="Knochenhaufen">
+          </div>
+        </div>
+
+        <svg class="tactical-svg" viewBox="0 0 400 400" width="100%" height="100%">
+          <defs>
+            <filter id="shadowFilter" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.8"/></filter>
+            <pattern id="waterHatch1" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M 0 8 Q 4 4, 8 8 T 16 8" fill="none" stroke="#2563eb" stroke-width="2.5" /></pattern>
+            <pattern id="amberHatch1" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="12" stroke="#d97706" stroke-width="2.5" /></pattern>
+          </defs>
+
+          <rect x="96" y="0" width="8" height="100" fill="#2d251f" stroke="#120e0b" stroke-width="2.5" filter="url(#shadowFilter)"/>
+          <rect x="296" y="0" width="8" height="100" fill="#2d251f" stroke="#120e0b" stroke-width="2.5" filter="url(#shadowFilter)"/>
+
+          <rect x="303" y="103" width="94" height="94" fill="url(#amberHatch1)" opacity="0.4" />
+          <rect x="303" y="103" width="94" height="94" fill="none" stroke="#d97706" stroke-width="4.5" stroke-dasharray="6,4" />
+          
+          <rect x="3" y="103" width="94" height="94" fill="url(#waterHatch1)" opacity="0.45" />
+          <rect x="3" y="103" width="94" height="94" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="4" />
+
+          <line x1="100" y1="0" x2="100" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="200" y1="0" x2="200" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="300" y1="0" x2="300" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="100" x2="400" y2="100" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="200" x2="400" y2="200" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="300" x2="400" y2="300" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+
+          <rect x="3" y="303" width="394" height="94" fill="#3b82f6" fill-opacity="0.12" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+          <rect x="150" y="2" width="100" height="14" fill="#654321" stroke="#eab308" stroke-width="2.5" rx="3" filter="url(#shadowFilter)"/>
+          <circle cx="200" cy="9" r="4" fill="#eab308"/>
+
+          <text x="50" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">A</text>
+          <text x="150" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">B</text>
+          <text x="250" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">C</text>
+          <text x="350" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">D</text>
+
+          <text x="12" y="355" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">1</text>
+          <text x="12" y="255" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">2</text>
+          <text x="12" y="155" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">3</text>
+          <text x="12" y="55" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">4</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Tischplan Raum 1 (Krypta-Eingang):</strong><br>
+    Exakt auf 4 × 4 Felder (120 × 120 mm) zugeschnitten. Gelbe Linien markieren schwieriges Geröll (2 BP), blaue Linien Sickerwasser (2 BP).
+  </div>
+</div>
+
+
+<!-- ======================================================================= -->
+<!-- BOGEN 2 (VORDERSEITE): TEXT RAUM 2 (AUF RÜCKSEITE VON PLAN 1!)          -->
+<!-- ======================================================================= -->
+<div class="a4-sheet">
+  <div class="square-page">
+    <div>
+      <div class="page-header-badge">Szenario 01 • Die verfluchte Krypta von Dun-Karr</div>
+      <h1>Raum 2 — Die Vorkammer der Krypta</h1>
+
+      <div class="story-flavor">
+        „Mit einem lauten Ächzen weicht die Pforte. Gestank von faulem Moder schlägt euch entgegen. 
+        Im Schein der Fackeln spiegelt sich Wasser auf glitschigen Steinquadern. Im Dunkeln hört ihr das Klappern von Knochen und Knurren...“
+      </div>
+
+      <div class="scenario-section">
+        <h2>1. Begegnungs-Deck & Gegneraufstellung</h2>
+        <p>
+          Beim Öffnen des Tors wird <strong>1 Karte vom Begegnungsdeck</strong> gezogen:
+        </p>
+        <ul>
+          <li><strong>Vordere Zone [V]:</strong> Nahkämpfer erscheinen auf den Feldern <code>B3</code> und <code>E3</code>.</li>
+          <li><strong>Hintere Zone [H]:</strong> Fernkämpfer und Magier lauern auf den Feldern <code>C4</code> und <code>D4</code>.</li>
+          <li><em>Tutorial-Empfehlung:</em> Karte <code>B01 (Banden-Vorposten)</code> oder <code>B05 (Ruhelose Wache)</code>.</li>
+          <li><strong>Initiative:</strong> Alle Helden würfeln <code>1d6 + GES</code>, Monster nach Kartenwert.</li>
+        </ul>
+      </div>
+
+      <div class="scenario-section">
+        <h2>2. Taktisches Gelände, Spinnweben & Gewässer</h2>
+        <ul>
+          <li><strong style="color:#2563eb;">Kanalwasser (Blau umrandet, C2–D2 & C3–D3):</strong> Knietiefes Wasserbecken! Durchqueren kostet <strong>2 Bewegungspunkte (2 BP) / Feld</strong>.</li>
+          <li><strong style="color:#d97706;">Spinnennetz-Verstrickung (Gelb umrandet auf F4):</strong> Klebrige Kokons kosten <strong>2 Bewegungspunkte (2 BP)</strong> zum Betreten. Wer hier seinen Zug beendet, muss eine Geschick-Probe <code>GES (SG 5)</code> bestehen, um nicht festzusitzen.</li>
+          <li><strong style="color:#dc2626;">Säulen (Rot umrandet, B2 & E2):</strong> Massive Pfeiler, unpassierbar. Gewähren volle Deckung gegen Fernkampfangriffe.</li>
+          <li><strong>Taktische Mauerflügel (C1 / D1 Eingang):</strong> Erzwingen ein Auffächern beim Betreten des Raums.</li>
+        </ul>
+      </div>
+
+      <div class="scenario-section">
+        <h2>3. Schatztruhe & Weiterweg (Tor T2 zu Raum 3)</h2>
+        <ul>
+          <li><strong>Alte Eichentruhe (Feld F2):</strong> Schloss knacken mit List-Probe <code>LIS (SG 5)</code> ODER Aufhebeln via Kraft-Probe <code>KRA (SG 6)</code>: <strong>1 Ausrüstungskarte</strong> ziehen!</li>
+          <li><strong>Tor T2 zu Raum 3 (Nordwand, C4 / D4):</strong> Führt tiefer in das Säulengewölbe. Verdecktes Tür-Token aufstellen: Aufbrechen erfordert <code>KRA (SG 6)</code>, Dietrich erfordert <code>LIS (SG 6)</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-box">
+      <div class="legend-item"><div class="legend-color impassable-legend"></div><span><strong>Rot:</strong> Säule/Wand</span></div>
+      <div class="legend-item"><div class="legend-color amber-legend"></div><span><strong>Gelb:</strong> Netze (2 BP)</span></div>
+      <div class="legend-item"><div class="legend-color water-legend"></div><span><strong>Blau:</strong> Wasser (2 BP)</span></div>
+      <div class="legend-item"><div class="legend-color wall-legend"></div><span><strong>Dunkel:</strong> Pfeiler</span></div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Duplex-Bindungs-Logik:</strong><br>
+    Dieser Text liegt exakt auf der **Rückseite von Plan 1**. Wenn ihr Raum 1 beendet und die Tür aufbrecht, blättert ihr die Seite um: Links erscheinen diese Instruktionen für Raum 2, rechts liegt sofort der neue Kampfplan 2!
+  </div>
+</div>
+
+
+<!-- ======================================================================= -->
+<!-- BOGEN 2 (RÜCKSEITE): KAMPFPLAN RAUM 2 (6x4 = 180 x 120 mm)              -->
+<!-- ======================================================================= -->
+<div class="a4-sheet">
+  <div class="square-page map-page">
+    <div class="map-container-6x4">
+      <div class="map-viewport">
+        <div class="map-tile-bg" style="background-image: url('art_assets/MasterArtwork/Map tiles/Top-down_2D_orthographic_tabletop_RPG_battlemap_of_an_undergr_e3d6653f-9ee1-4ded-b39a-7bf698d92fbe_3.png');"></div>
+
+        <div class="props-layer">
+          <div class="prop-artwork" style="left: 25%; top: 62.5%; width: 17%; height: 24%; transform: translate(-50%, -50%); z-index: 9;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_terrain_prop_of_a_fd8f051f-dded-4f9c-ab94-190050cd9814_0.png" alt="Steinsäule B2">
+          </div>
+          <div class="prop-artwork" style="left: 75%; top: 62.5%; width: 17%; height: 24%; transform: translate(-50%, -50%); z-index: 9;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_terrain_prop_of_a_fd8f051f-dded-4f9c-ab94-190050cd9814_0.png" alt="Steinsäule E2">
+          </div>
+          <div class="prop-artwork" style="left: 91.6%; top: 62.5%; width: 16%; height: 18%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_prop_of_a_heavy_r_56caeee4-3333-4588-a947-c25267e54541_2.png" alt="Schatztruhe F2">
+          </div>
+          <div class="prop-artwork" style="left: 8.3%; top: 12.5%; width: 15%; height: 20%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_prop_of_a_hanging_76014716-d436-4b8b-a7b8-f24858246810_3.png" alt="Seelenkäfig A4">
+          </div>
+          <div class="prop-artwork" style="left: 91.6%; top: 12.5%; width: 16%; height: 20%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_hazard_terrain_pr_33420224-454c-4809-ac4b-2bb7c2a6b1b0_2.png" alt="Spinnweben F4">
+          </div>
+        </div>
+
+        <svg class="tactical-svg" viewBox="0 0 600 400" width="100%" height="100%">
+          <defs>
+            <pattern id="waterHatch2" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M 0 8 Q 4 4, 8 8 T 16 8" fill="none" stroke="#2563eb" stroke-width="2.5" /></pattern>
+            <pattern id="amberHatch2" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="12" stroke="#d97706" stroke-width="2.5" /></pattern>
+          </defs>
+
+          <rect x="196" y="300" width="8" height="100" fill="#2d251f" stroke="#120e0b" stroke-width="2.5" filter="url(#shadowFilter)"/>
+          <rect x="396" y="300" width="8" height="100" fill="#2d251f" stroke="#120e0b" stroke-width="2.5" filter="url(#shadowFilter)"/>
+
+          <rect x="204" y="104" width="192" height="192" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="4.5" />
+          <rect x="204" y="104" width="192" height="192" fill="url(#waterHatch2)" opacity="0.45" />
+
+          <rect x="504" y="4" width="92" height="92" fill="url(#amberHatch2)" opacity="0.4" />
+          <rect x="504" y="4" width="92" height="92" fill="none" stroke="#d97706" stroke-width="4.5" stroke-dasharray="6,4" />
+
+          <rect x="105" y="205" width="90" height="90" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="6,4" />
+          <rect x="405" y="205" width="90" height="90" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="6,4" />
+
+          <line x1="100" y1="0" x2="100" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="200" y1="0" x2="200" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="300" y1="0" x2="300" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="400" y1="0" x2="400" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="500" y1="0" x2="500" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="100" x2="600" y2="100" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="200" x2="600" y2="200" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="300" x2="600" y2="300" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+
+          <rect x="250" y="2" width="100" height="14" fill="#654321" stroke="#eab308" stroke-width="2.5" rx="3" filter="url(#shadowFilter)"/>
+          <circle cx="300" cy="9" r="4" fill="#eab308"/>
+
+          <rect x="250" y="386" width="100" height="12" fill="#2d2218" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4,3" rx="2"/>
+
+          <text x="50" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">A</text>
+          <text x="150" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">B</text>
+          <text x="250" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">C</text>
+          <text x="350" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">D</text>
+          <text x="450" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">E</text>
+          <text x="550" y="392" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">F</text>
+
+          <text x="12" y="355" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">1</text>
+          <text x="12" y="255" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">2</text>
+          <text x="12" y="155" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">3</text>
+          <text x="12" y="55" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">4</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Tischplan Raum 2 (Vorkammer & Gewässer):</strong><br>
+    Exakt auf 6 × 4 Felder (180 × 120 mm) zugeschnitten. Gelb markiert klebrige Spinnweben (2 BP + GES SG 5), Blau das Wasserbecken (2 BP), Rot die Deckungssäulen.
+  </div>
+</div>
+
+
+<!-- ======================================================================= -->
+<!-- BOGEN 3 (VORDERSEITE): TEXT RAUM 3 (AUF RÜCKSEITE VON PLAN 2!)          -->
+<!-- ======================================================================= -->
+<div class="a4-sheet">
+  <div class="square-page">
+    <div>
+      <div class="page-header-badge">Szenario 01 • Die verfluchte Krypta von Dun-Karr</div>
+      <h1>Raum 3 — Das finstere Säulengewölbe</h1>
+
+      <div class="story-flavor">
+        „Ein Schauer fährt euch durch die Glieder. Hohe steinerne Gewölbebögen verlieren sich in der Dunkelheit. 
+        Massive Pfeiler tragen die Last der Grabhügel, und der Boden ist von Knochen zerschlagener Plünderer und Schutt übersät. 
+        Am Nordende ragt die gewaltige, runenversiegelte Pforte zur Grabkammer des Fürsten empor...“
+      </div>
+
+      <div class="scenario-section">
+        <h2>1. Begegnungs-Deck, Ereigniskarte & Initiative</h2>
+        <p>
+          Beim Betreten des Raums wird die nächste Herausforderung aktiv:
+        </p>
+        <ul>
+          <li><strong>Begegnungskarte ziehen:</strong> Ziehe 1 Karte vom Begegnungsdeck! Monster der Zone <code>[V]</code> auf <code>B4, E4</code>; Fernkämpfer <code>[H]</code> auf <code>C5, D5</code> platzieren.</li>
+          <li><strong>Ereigniskarte ziehen:</strong> Am Ende der ersten Runde wird zusätzlich <strong>1 Karte vom Ereignisdeck</strong> gezogen!</li>
+          <li><strong>Initiative würfeln:</strong> Helden werfen <code>1d6 + GES</code> gegen die Monster-Initiative.</li>
+        </ul>
+      </div>
+
+      <div class="scenario-section">
+        <h2>2. Taktisches Gelände & Schuttfelder</h2>
+        <ul>
+          <li><strong style="color:#d97706;">Knochenfeld & Schutt (Gelb umrandet auf C3–D3 & C2–D2):</strong> Knietiefer Schutt und splitternde Knochen kosten <strong>2 Bewegungspunkte (2 BP) / Feld</strong>.</li>
+          <li><strong style="color:#dc2626;">2× Massive Steinsäulen (Rot umrandet, B3 & E3):</strong> Unpassierbar. Blockieren Sichtlinien und bieten volle Deckung vor feindlichen Schützen.</li>
+          <li><strong>Gefallene Säulenfragmente (F3):</strong> Schweres Hindernis, kann als halbe Deckung genutzt werden.</li>
+        </ul>
+      </div>
+
+      <div class="scenario-section">
+        <h2>3. Das versiegelte Boss-Tor T3 (zu Raum 4)</h2>
+        <p>
+          Die massive, runenbeschlagene Eisentür an der Nordwand (<code>C6 / D6</code>) ist magisch und mechanisch verriegelt. Zum Öffnen muss ein Held eine komplexe Probe bestehen:
+        </p>
+        <ul>
+          <li>🗝️ <strong>Dietrich:</strong> List-Probe <code>LIS (SG 8)</code> des Goblins.</li>
+          <li>✨ <strong>Runenbannung:</strong> Verstand-Probe <code>VER (SG 8)</code> der Akademie-Magierin.</li>
+          <li>🗝️ <strong>Gruftschlüssel:</strong> Wurde der Schlüssel bei den besiegten Wachen gefunden, öffnet sich das Tor ohne Probe!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-box">
+      <div class="legend-item"><div class="legend-color impassable-legend"></div><span><strong>Rot:</strong> Säule/Wand</span></div>
+      <div class="legend-item"><div class="legend-color amber-legend"></div><span><strong>Gelb:</strong> Schutt (2 BP)</span></div>
+      <div class="legend-item"><div class="legend-color water-legend"></div><span><strong>Blau:</strong> Wasser (2 BP)</span></div>
+      <div class="legend-item"><div class="legend-color wall-legend"></div><span><strong>Dunkel:</strong> Mauer</span></div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Duplex-Bindungs-Logik:</strong><br>
+    Dieser Text liegt exakt auf der **Rückseite von Plan 2**. Beim Durchschreiten von Tor T2 blättert ihr um: Links liegen diese Regeln für Raum 3, rechts der 6×6 Kampfplan!
+  </div>
+</div>
+
+
+<!-- ======================================================================= -->
+<!-- BOGEN 3 (RÜCKSEITE): KAMPFPLAN RAUM 3 (6x6 = 180 x 180 mm)              -->
+<!-- ======================================================================= -->
+<div class="a4-sheet">
+  <div class="square-page map-page">
+    <div class="map-container-6x6">
+      <div class="map-viewport">
+        <div class="map-tile-bg" style="background-image: url('art_assets/MasterArtwork/Map tiles/Top-down_2D_orthographic_tabletop_RPG_battlemap_of_an_ancient_bfb9284e-c586-4112-ac31-a05ff43aad86_2.png');"></div>
+
+        <div class="props-layer">
+          <div class="prop-artwork" style="left: 25%; top: 58.3%; width: 17%; height: 22%; transform: translate(-50%, -50%); z-index: 9;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_terrain_prop_of_a_fd8f051f-dded-4f9c-ab94-190050cd9814_0.png" alt="Steinsäule B3">
+          </div>
+          <div class="prop-artwork" style="left: 75%; top: 58.3%; width: 17%; height: 22%; transform: translate(-50%, -50%); z-index: 9;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_terrain_prop_of_a_fd8f051f-dded-4f9c-ab94-190050cd9814_0.png" alt="Steinsäule E3">
+          </div>
+          <div class="prop-artwork" style="left: 50%; top: 58.3%; width: 26%; height: 22%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_hazard_terrain_pr_dc850159-4a65-4173-9010-12cdc634c3d3_2.png" alt="Schuttfeld C3-D3">
+          </div>
+          <div class="prop-artwork" style="left: 91.6%; top: 58.3%; width: 20%; height: 18%; transform: translate(-50%, -50%); z-index: 7;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_terrain_prop_of_a_16345ba4-d8c4-4b00-8554-dfef0cbdc830_2.png" alt="Gefallene Säule F3">
+          </div>
+        </div>
+
+        <svg class="tactical-svg" viewBox="0 0 600 600" width="100%" height="100%">
+          <defs>
+            <pattern id="amberHatch3" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="12" stroke="#d97706" stroke-width="2.5" /></pattern>
+          </defs>
+
+          <!-- Central Rubble Field (Amber Tracing): Cols C & D, Rows 2 & 3 (X: 200..400, Y: 300..500) -->
+          <rect x="204" y="304" width="192" height="192" fill="url(#amberHatch3)" opacity="0.4" />
+          <rect x="204" y="304" width="192" height="192" fill="none" stroke="#d97706" stroke-width="4.5" stroke-dasharray="6,4" />
+
+          <!-- Columns (Red Tracing): B3 (X:100..200, Y:300..400) and E3 (X:400..500, Y:300..400) -->
+          <rect x="105" y="305" width="90" height="90" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="6,4" />
+          <rect x="405" y="305" width="90" height="90" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="6,4" />
+
+          <!-- 6x6 Grid Lines -->
+          <line x1="100" y1="0" x2="100" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="200" y1="0" x2="200" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="300" y1="0" x2="300" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="400" y1="0" x2="400" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="500" y1="0" x2="500" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+
+          <line x1="0" y1="100" x2="600" y2="100" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="200" x2="600" y2="200" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="300" x2="600" y2="300" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="400" x2="600" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="500" x2="600" y2="500" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+
+          <!-- North Door Slot (Boss-Tor T3 at C6/D6) -->
+          <rect x="250" y="2" width="100" height="14" fill="#654321" stroke="#eab308" stroke-width="2.5" rx="3" filter="url(#shadowFilter)"/>
+          <circle cx="300" cy="9" r="4" fill="#eab308"/>
+
+          <!-- South Entry Slot from Room 2 (C1/D1) -->
+          <rect x="250" y="586" width="100" height="12" fill="#2d2218" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4,3" rx="2"/>
+
+          <!-- Coordinates -->
+          <text x="50" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">A</text>
+          <text x="150" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">B</text>
+          <text x="250" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">C</text>
+          <text x="350" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">D</text>
+          <text x="450" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">E</text>
+          <text x="550" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">F</text>
+
+          <text x="12" y="555" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">1</text>
+          <text x="12" y="455" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">2</text>
+          <text x="12" y="355" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">3</text>
+          <text x="12" y="255" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">4</text>
+          <text x="12" y="155" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">5</text>
+          <text x="12" y="55" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">6</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Tischplan Raum 3 (Finstres Säulengewölbe):</strong><br>
+    Exakt auf 6 × 6 Felder (180 × 180 mm) zugeschnitten. Gelbe Linien markieren das Knochen- und Schuttfeld (2 BP), Rot die Deckungssäulen auf B3 und E3.
+  </div>
+</div>
+
+
+<!-- ======================================================================= -->
+<!-- BOGEN 4 (VORDERSEITE): TEXT RAUM 4 (BOSS-KAMPF & SARKOPHAG)            -->
+<!-- ======================================================================= -->
+<div class="a4-sheet">
+  <div class="square-page">
+    <div>
+      <div class="page-header-badge">Szenario 01 • Die verfluchte Krypta von Dun-Karr • FINALE</div>
+      <h1>Raum 4 — Die Grabkammer des Gruftwächters</h1>
+
+      <div class="story-flavor">
+        „Das mächtige Eisentor weicht mit ohrenbetäubendem Krachen. Fauliger Grabeshauch strömt euch entgegen. 
+        Auf einem monumentalen Steinsarkophag erwacht eine gewaltige, in uralte Prunkrüstung gehüllte Gestalt. 
+        Mit kaltem Totenfeuer in den Augenhöhlen hebt der verfluchte Fürst seine schwere Kriegskeule...“
+      </div>
+
+      <div class="scenario-section">
+        <h2>1. Der Boss: Grabunhold / Gruftwächter (1×2 Felder)</h2>
+        <div class="stat-block">
+          <div class="stat-title"><span>👑 Grabunhold (Kommandant von Dun-Karr)</span><span>Pos: C5–D5</span></div>
+          <div class="stat-badges">LP: 14 | VT: 7 | RÜSTUNG: 1 | BEW: 3 | INI: 3</div>
+          <p style="margin: 0; font-size: 8pt; line-height: 1.3;">
+            <strong>Verfluchter Streitkolben:</strong> Nahkampf, 3 Schaden.<br>
+            <strong>Boss-Fähigkeit — Gruftbeben (Unter 7 LP):</strong> Schlägt wuchtig auf den Steinboden. Alle Helden müssen eine Geschick-Probe <code>GES (SG 6)</code> bestehen oder werden <code>Verlangsamt</code> (kostet 2 BP zusätzlich zum Aufstehen).
+          </p>
+        </div>
+      </div>
+
+      <div class="scenario-section">
+        <h2>2. Leibwache & Stachelfalle</h2>
+        <ul>
+          <li><strong>2× Skelettkrieger (B5 & E5):</strong> LP 4 | VT 6 | Rüstung 0 | Schaden 2. Flankieren den Sarkophag.</li>
+          <li><strong style="color:#dc2626;">Stachelgrube (Rot umrandet auf C3):</strong> Verdeckte Fallgrube! Betritt ein Held das Feld, erleidet er <strong>2 Direktschaden</strong> und stoppt seine Bewegung. Entschärfen möglich via <code>LIS (SG 6)</code>.</li>
+        </ul>
+      </div>
+
+      <div class="scenario-section">
+        <h2>3. Sieg, Prunksarkophag & Beute</h2>
+        <ul>
+          <li><strong>Siegbedingung:</strong> Der Grabunhold ist vernichtet und mind. 1 Held steht noch!</li>
+          <li><strong>Der Sarkophag (C6/D6):</strong> Darf nach dem Sieg geöffnet werden: <strong>2 Karten vom Ausrüstungsdeck</strong> + <strong>8 Gold</strong> (zur Aufteilung).</li>
+          <li><strong>Kampagnen-Fortschritt & Rast:</strong> Jeder Held erhält <strong>5 Gold</strong> Pauschalbelohnung + Kopfgeld (14 Gold zur Aufteilung). Decke <strong>4 neue Karten</strong> vom Ausrüstungsdeck für die Marktauslage auf!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-box">
+      <div class="legend-item"><div class="legend-color impassable-legend"></div><span><strong>Rot:</strong> Falle/Sarkophag</span></div>
+      <div class="legend-item"><div class="legend-color amber-legend"></div><span><strong>Gelb:</strong> Schutt (2 BP)</span></div>
+      <div class="legend-item"><div class="legend-color water-legend"></div><span><strong>Blau:</strong> Wasser (2 BP)</span></div>
+      <div class="legend-item"><div class="legend-color wall-legend"></div><span><strong>Dunkel:</strong> Mauer</span></div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Duplex-Bindungs-Logik:</strong><br>
+    Dieser Text liegt auf der **Rückseite von Plan 3**. Wenn ihr das Boss-Tor öffnet, schlagt ihr um: Links stehen alle Boss-Werte & Fähigkeiten, rechts liegt die illustrierte Boss-Arena!
+  </div>
+</div>
+
+
+<!-- ======================================================================= -->
+<!-- BOGEN 4 (RÜCKSEITE): KAMPFPLAN RAUM 4 (BOSS-ARENA 6x6 = 180 x 180 mm)   -->
+<!-- ======================================================================= -->
+<div class="a4-sheet">
+  <div class="square-page map-page">
+    <div class="map-container-6x6">
+      <div class="map-viewport">
+        <div class="map-tile-bg" style="background-image: url('art_assets/MasterArtwork/Map tiles/Top-down_2D_orthographic_tabletop_RPG_battlemap_of_an_ancient_bfb9284e-c586-4112-ac31-a05ff43aad86_2.png');"></div>
+
+        <div class="props-layer">
+          <!-- Monumentaler Steinsarkophag am Nordrand (C6/D6, X: 300, Y: 50 = 50%, 8.3%) -->
+          <div class="prop-artwork" style="left: 50%; top: 8.3%; width: 34%; height: 20%; transform: translate(-50%, -50%); z-index: 9;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_prop_of_a_massive_95532617-2c42-491d-abb6-412a9c6cd62e_2.png" alt="Monumentaler Prunksarkophag">
+          </div>
+
+          <!-- Stachelfalle bei C3 (X: 250, Y: 350 = 41.6%, 58.3%) -->
+          <div class="prop-artwork" style="left: 41.6%; top: 58.3%; width: 16%; height: 16%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_trap_prop_of_a_de_a194a4f6-8d99-41c1-be99-90499be2a7c4_3.png" alt="Stachelgrube C3">
+          </div>
+
+          <!-- Zwei massive Deckungssäulen auf A3 & F3 -->
+          <div class="prop-artwork" style="left: 8.3%; top: 58.3%; width: 17%; height: 22%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_terrain_prop_of_a_fd8f051f-dded-4f9c-ab94-190050cd9814_0.png" alt="Säule A3">
+          </div>
+          <div class="prop-artwork" style="left: 91.6%; top: 58.3%; width: 17%; height: 22%; transform: translate(-50%, -50%); z-index: 8;">
+            <img src="art_assets/processed_furniture/A_single_isolated_medieval_tabletop_dungeon_terrain_prop_of_a_fd8f051f-dded-4f9c-ab94-190050cd9814_0.png" alt="Säule F3">
+          </div>
+        </div>
+
+        <svg class="tactical-svg" viewBox="0 0 600 600" width="100%" height="100%">
+          <!-- Impassable Sarcophagus (Red Tracing): C6/D6 (X: 200..400, Y: 0..100) -->
+          <rect x="204" y="4" width="192" height="92" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="6,4" />
+
+          <!-- Spike Trap Hazard (Red Tracing): C3 (X: 200..300, Y: 300..400) -->
+          <rect x="204" y="304" width="92" height="92" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="4,4" />
+
+          <!-- Columns A3 & F3 (Red Tracing) -->
+          <rect x="4" y="304" width="92" height="92" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="6,4" />
+          <rect x="504" y="304" width="92" height="92" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="6,4" />
+
+          <!-- 6x6 Grid Lines -->
+          <line x1="100" y1="0" x2="100" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="200" y1="0" x2="200" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="300" y1="0" x2="300" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="400" y1="0" x2="400" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="500" y1="0" x2="500" y2="600" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+
+          <line x1="0" y1="100" x2="600" y2="100" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="200" x2="600" y2="200" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="300" x2="600" y2="300" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="400" x2="600" y2="400" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+          <line x1="0" y1="500" x2="600" y2="500" stroke="#f1d08a" stroke-opacity="0.45" stroke-width="1.5"/>
+
+          <!-- South Entry Slot from Room 3 (C1/D1) -->
+          <rect x="250" y="586" width="100" height="12" fill="#2d2218" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4,3" rx="2"/>
+
+          <!-- Coordinates -->
+          <text x="50" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">A</text>
+          <text x="150" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">B</text>
+          <text x="250" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">C</text>
+          <text x="350" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">D</text>
+          <text x="450" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">E</text>
+          <text x="550" y="592" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">F</text>
+
+          <text x="12" y="555" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">1</text>
+          <text x="12" y="455" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">2</text>
+          <text x="12" y="355" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">3</text>
+          <text x="12" y="255" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">4</text>
+          <text x="12" y="155" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">5</text>
+          <text x="12" y="55" fill="#d4af37" font-size="12" font-weight="bold" text-anchor="middle" opacity="0.65">6</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="cut-off-zone">
+    <span class="cut-line-label">✂ Schnittkante bei 210 mm (Quadrat-Game-Book)</span>
+    <strong>Tischplan Raum 4 (Boss-Arena des Gruftwächters):</strong><br>
+    Exakt auf 6 × 6 Felder (180 × 180 mm) zugeschnitten. Rot markiert den Sarkophag auf C6/D6, die Stachelgrube auf C3 und die Flankensäulen.
+  </div>
+</div>
+
+</body>
+</html>
