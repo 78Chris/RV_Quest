@@ -1154,17 +1154,47 @@ const scenariosData = [
 function buildFullAdventureBook() {
   console.log('Starte Kompilierung des vollständigen Kampagnen-Abenteuerbuchs...');
   let pagesHtml = '';
+  let sheetIndex = 0; // 0-based: gerade = Vorderseite (FRONT), ungerade = Rückseite (BACK)
+  let pageNum = 0;
 
-  // 1. FRONT-COVER: Gesamt-Kampagne
+  function emitBlankBackIfNeeded(reason) {
+    if (sheetIndex % 2 === 1) {
+      pagesHtml += `
+<!-- Duplex-Ausgleichsseite (${reason}) -->
+<div class="a4-sheet">
+  <div class="square-page"></div>
+  <div class="cut-off-zone"></div>
+</div>
+      `;
+      sheetIndex++;
+    }
+  }
+
+  function emitBlankFrontIfNeeded(reason) {
+    if (sheetIndex % 2 === 0) {
+      pagesHtml += `
+<!-- Duplex-Ausgleichsseite Vorderseite (${reason}) -->
+<div class="a4-sheet">
+  <div class="square-page"></div>
+  <div class="cut-off-zone"></div>
+</div>
+      `;
+      sheetIndex++;
+    }
+  }
+
+  // 1. FRONT-COVER: Gesamt-Kampagne (FRONT)
   pagesHtml += renderCinematicCoverPage({
     roof: "Kampagnen-Abenteuerbuch",
     title: "Chroniken des Nördlichen Ödlands",
     subtitle: "Die vollständige Kampagne in fünf epischen Szenarien",
     imageFile: "Dark_fantasy_panoramic_cover_scene_viewed_from_a_high_rocky_c_0462d2aa-0f7e-45bd-bc16-e07adac81786_2.png",
-    note: "Front-Cover des gesamten Kampagnenbuchs im Cinematic Option 2 Look."
+    note: "Front-Cover des gesamten Kampagnenbuchs im Cinematic Option 2 Look.",
+    pageNumber: ++pageNum
   });
+  sheetIndex++;
 
-  // 2. KAMPAGNEN-EINFÜHRUNG (Seite 2 / Rückseite des Covers - OHNE Legende, OHNE Holz-Standee-Text, spoilerfrei)
+  // 2. KAMPAGNEN-EINFÜHRUNG (BACK / Rückseite des Covers)
   pagesHtml += `
 <div class="a4-sheet">
   <div class="square-page">
@@ -1192,46 +1222,58 @@ function buildFullAdventureBook() {
       <div class="scenario-section">
         <h2>Regeln am Spieltisch</h2>
         <ul>
-          <li><strong>Duplex-Buchbindung:</strong> Schlagt das Buch um — links liegen die Regeln mit allen SG-Angaben, rechts der Kampfplan!</li>
+          <li><strong>Kalender-Bindung (Oben):</strong> Im Modus <em>Beidseitig / Kurze Kante wenden</em> drucken. Nach dem Umblättern liegen oben die Regeln und unten der Kampfplan!</li>
           <li><strong>Taktisches Farb-Tracing:</strong> 
             <span style="color:#dc2626; font-weight:bold;">Rot</span> = Unpassierbar / Sichtblocker | 
             <span style="color:#d97706; font-weight:bold;">Gelb</span> = Schwieriges Gelände (2 BP) | 
             <span style="color:#2563eb; font-weight:bold;">Blau</span> = Wasser / Flüssigkeit (2 BP).
           </li>
-          <li><strong>Gemeinsame Gruppenkasse (Team Purse):** Sämtliches gefundenes Gold fließt in den gemeinsamen Pool der 4 Helden für den Markt zwischen den Szenarien.</li>
+          <li><strong>Gemeinsame Gruppenkasse (Team Purse):</strong> Sämtliches gefundenes Gold fließt in den gemeinsamen Pool der 4 Helden für den Markt zwischen den Szenarien.</li>
           <li><strong>Ausrüstungs-Progression:</strong> Nach jedem Szenario öffnet der Schattenbazar mit 4 neuen Marktkarten!</li>
         </ul>
       </div>
     </div>
+    <div class="page-number">${++pageNum}</div>
   </div>
 
   <div class="cut-off-zone"></div>
 </div>
   `;
+  sheetIndex++;
 
   // 3. SZENARIEN 1 BIS 5 DURCHLAUFEN
   scenariosData.forEach(sc => {
-    // A. Szenario-Titelblatt
+    // Sicherstellen, dass jedes Szenario-Titelblatt auf einer Vorderseite (FRONT) startet
+    emitBlankBackIfNeeded(`Vor Szenario ${sc.num}`);
+
+    // A. Szenario-Titelblatt (FRONT)
     pagesHtml += renderCinematicCoverPage({
       roof: sc.roof,
       title: sc.title,
       subtitle: sc.subtitle,
       imageFile: sc.coverImg,
-      note: `Titelblatt für ${sc.roof}.`
+      note: `Titelblatt für ${sc.roof}.`,
+      pageNumber: ++pageNum
     });
+    sheetIndex++;
 
     // B. Die 4 Räume des Szenarios
     sc.rooms.forEach(r => {
-      // Vorderseite: Text
+      // Sicherstellen, dass jede Raum-Textseite auf einer Rückseite (BACK -> oben beim Umblättern) liegt
+      emitBlankFrontIfNeeded(`Vor Textseite ${r.title}`);
+
+      // Rückseite (BACK): Text
       pagesHtml += renderScenarioTextPage({
         campaignHeader: `${sc.roof} • ${sc.title}`,
         roomTitle: r.title,
         storyFlavor: `„${r.flavor}“`,
         sections: r.sections,
-        cutOffInstruction: `Im Modus „Beidseitiger Druck“ drucken. Auf der Rückseite liegt Kampfplan ${r.num}.`
+        cutOffInstruction: `Im Modus „Beidseitiger Druck (Kurze Kante)“ drucken. Auf der nächsten Vorderseite liegt Kampfplan ${r.num}.`,
+        pageNumber: ++pageNum
       });
+      sheetIndex++;
 
-      // Rückseite: Map (Hauptkachel oben, Zeilen 1 bis 6, Spalten A bis F)
+      // Vorderseite (FRONT): Map (Hauptkachel oben, Zeilen 1 bis 6, Spalten A bis F)
       const svgCode = makeSvgOverlay(r.cols, r.rows, r.tracings, r.doorNorth, r.doorSouth, r.extraInnerWalls, 1, true);
       pagesHtml += renderScenarioMapPage({
         roomName: r.title,
@@ -1241,12 +1283,17 @@ function buildFullAdventureBook() {
         props: r.props,
         svgOverlay: svgCode,
         mapNote: `Exakt auf ${r.cols} × ${r.rows} Felder zugeschnitten.`,
-        seamless: r.isFoldOut ? 'seamless-top' : ''
+        seamless: r.isFoldOut ? 'seamless-top' : '',
+        pageNumber: ++pageNum
       });
+      sheetIndex++;
 
       // Optionaler Ausklapp-Flügel (Untere Kachel Zeilen 7 bis 12, Spalten A bis F, mit 15mm Klebelasche oben)
       // WICHTIG: showColLetters = false, da die Spaltenbuchstaben A-F bereits auf der oberen Hauptkarte stehen!
       if (r.isFoldOut && r.foldout) {
+        // Rückseite der Hauptkarte leer lassen, damit der Ausklapp-Flügel direkt dahinter auf einer eigenen Vorderseite liegt
+        emitBlankBackIfNeeded(`Rückseite Hauptkarte ${r.title}`);
+
         const foldoutSvg = makeSvgOverlay(r.foldout.cols, r.foldout.rows, r.foldout.tracings, false, false, '', 7, false);
         pagesHtml += renderScenarioFoldOutPage({
           roomName: `${r.title} (Ausklapp-Flügel)`,
@@ -1255,16 +1302,13 @@ function buildFullAdventureBook() {
           tileFile: r.tile || sc.tile,
           props: r.foldout.props,
           svgOverlay: foldoutSvg,
-          seamless: 'seamless-bottom'
+          seamless: 'seamless-bottom',
+          pageNumber: ++pageNum
         });
+        sheetIndex++;
 
-        // Duplex-Ausgleichsseite: Vollständig blanke Rückseite
-        pagesHtml += `
-<div class="a4-sheet">
-  <div class="square-page"></div>
-  <div class="cut-off-zone"></div>
-</div>
-        `;
+        // Duplex-Ausgleichsseite: Vollständig blanke Rückseite direkt hinter dem Ausklapp-Flügel
+        emitBlankBackIfNeeded(`Rückseite Ausklapp-Flügel ${r.title}`);
       }
     });
 
@@ -1301,11 +1345,13 @@ function buildFullAdventureBook() {
         <p>${sc.victory.next}</p>
       </div>
     </div>
+    <div class="page-number">${++pageNum}</div>
   </div>
 
   <div class="cut-off-zone"></div>
 </div>
       `;
+      sheetIndex++;
     }
   });
 
@@ -1342,11 +1388,13 @@ function buildFullAdventureBook() {
         </ul>
       </div>
     </div>
+    <div class="page-number">${++pageNum}</div>
   </div>
 
   <div class="cut-off-zone"></div>
 </div>
   `;
+  sheetIndex++;
 
   // Gesamtes HTML zusammensetzen
   const fullHtml = `<!DOCTYPE html>

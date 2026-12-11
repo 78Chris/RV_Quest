@@ -365,6 +365,21 @@ function getGameBookCSS() {
     background: #3a322d;
     border: 2px solid #1a1614;
   }
+  .page-number {
+    position: absolute;
+    bottom: 3.5mm;
+    right: 6mm;
+    font-family: 'Cinzel', serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: rgba(43, 35, 29, 0.65);
+    z-index: 50;
+    pointer-events: none;
+  }
+  .cover-page .page-number {
+    color: rgba(241, 208, 138, 0.85);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  }
   `;
 }
 
@@ -387,6 +402,7 @@ function renderCinematicCoverPage(data) {
       <h1 class="cinematic-title">${data.title}</h1>
       ${data.subtitle ? `<div class="cinematic-subtitle">${data.subtitle}</div>` : ''}
     </div>
+    ${data.pageNumber ? `<div class="page-number">${data.pageNumber}</div>` : ''}
   </div>
   <div class="cut-off-zone"></div>
 </div>
@@ -431,6 +447,7 @@ function renderScenarioTextPage(data) {
     </div>
 
     ${legendHtml}
+    ${data.pageNumber ? `<div class="page-number">${data.pageNumber}</div>` : ''}
   </div>
 
   <div class="cut-off-zone"></div>
@@ -472,6 +489,7 @@ function renderScenarioMapPage(data) {
         ${data.svgOverlay}
       </div>
     </div>
+    ${data.pageNumber ? `<div class="page-number">${data.pageNumber}</div>` : ''}
   </div>
 
   <div class="cut-off-zone"></div>
@@ -518,6 +536,7 @@ function renderScenarioFoldOutPage(data) {
         </div>
       </div>
     </div>
+    ${data.pageNumber ? `<div class="page-number">${data.pageNumber}</div>` : ''}
   </div>
 
   <div class="cut-off-zone"></div>
